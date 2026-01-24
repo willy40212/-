@@ -188,7 +188,7 @@ const ResultDisplay: React.FC<ResultDisplayProps> = ({ answers, onRetake }) => {
         <div className="bg-white rounded-2xl p-5 mb-4 shadow-sm border border-white/50">
           <h4 className="text-sm font-bold text-gray-800 mb-2">申請專家線上免費30分鐘諮詢</h4>
           <p className="text-[10px] text-gray-500 mb-4 leading-relaxed">
-            針對您的未來風險，我們 provide 專人諮詢。費用由星展基金會、桂格食品、包大人等基金會及企業公益支持。
+            針對您的未來風險，我們提供專人諮詢。費用由星展基金會、桂格食品、包大人等基金會及企業公益支持。
           </p>
           {consultSubmitted ? (
             <div className="text-center py-4 text-green-600"><p className="font-bold">申請已送出！</p><p className="text-xs">愛長照團隊將會致電與您聯繫。</p></div>
