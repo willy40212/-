@@ -1,31 +1,31 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// 解析 Cloud Run 提供的 PORT 環境變數，確保其為數字
-const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 8080;
+// Cloud Run 預設會提供 PORT 環境變數，通常為 8080
+const port = process.env.PORT ? parseInt(process.env.PORT, 10) : 8080;
 
 export default defineConfig({
   plugins: [react()],
-  // 禁止清屏，保留所有啟動日誌以便於 Google Cloud Logging 追蹤
+  // 關閉清屏，確保所有啟動 log 都能輸出到 Cloud Logging 方便除錯
   clearScreen: false,
   server: {
     host: '0.0.0.0',
-    port: PORT,
+    port: port,
     strictPort: true,
   },
   preview: {
     host: '0.0.0.0',
-    port: PORT,
+    port: port,
     strictPort: true,
-    // 允許所有主機存取，防止 Cloud Run 的自動生成的 URL 被拒絕連線
-    allowedHosts: true
+    // 關鍵：允許所有主機名連線，解決 Cloud Run 健康檢查可能因 hostname 不符而被拒絕的問題
+    allowedHosts: true,
   },
   build: {
     outDir: 'dist',
     emptyOutDir: true,
-    // 確保所有資源正確打包到生產環境
+    // 確保所有依賴正常打包
     rollupOptions: {
       external: [],
-    }
-  }
+    },
+  },
 });
