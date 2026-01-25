@@ -11,20 +11,18 @@ export default defineConfig({
     host: '0.0.0.0',
     port: port,
     strictPort: true,
-    allowedHosts: true,
-    hmr: false, // 生產環境不需熱更新
   },
   preview: {
     host: '0.0.0.0',
     port: port,
     strictPort: true,
+    // 必須允許所有主機存取，否則 Cloud Run 的內部健康檢查機器無法通過連線測試
     allowedHosts: true,
   },
   build: {
     outDir: 'dist',
     emptyOutDir: true,
     assetsDir: 'assets',
-    // 關閉 source map 以加快容器啟動速度
     sourcemap: false,
   }
 });
