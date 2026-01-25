@@ -11,12 +11,15 @@ export default defineConfig({
     host: '0.0.0.0',
     port: port,
     strictPort: true,
+    // 解決 Cloud Run 健康檢查超時 (403 Forbidden)
+    allowedHosts: true,
+    hmr: false,
   },
   preview: {
     host: '0.0.0.0',
     port: port,
     strictPort: true,
-    // 必須允許所有主機存取，否則 Cloud Run 的內部健康檢查機器無法通過連線測試
+    // 必須允許所有主機存取，否則 Cloud Run 的內部機器無法通過連線測試
     allowedHosts: true,
   },
   build: {
